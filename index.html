@@ -1,44 +1,40 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>UVstudyX PW</title>
-<link rel="icon" type="image/png" href="uvstudyx-logo.png">
-<link rel="apple-touch-icon" href="uvstudyx-logo.png">
+<title>UVstudyX | Civics Wallah</title>
+
 <style>
-/* --crop-top hides the embedded site's top so its search bar comes first; --crop-left hides its
-   left sidebar. The frame is wider than the screen by --crop-left, so the embedded site lays itself
-   out for (screen width + --crop-left): sidebar 224px from 768px, 240px from 1024px, none below. */
 :root {
-  --crop-top: 150px; /* desktop: hides the NextMate Civics Wallah badge above Explore All Batches */
-  --crop-left: 240px; /* desktop: sidebar width */
-  --crop-bottom: 420px; /* hides the remote site's bottom footer; adjust if needed */
+  --crop-top: 66px;
+  --crop-left: 240px;
+  --crop-bottom: 420px;
 }
 
 @media (max-width: 799px) {
   :root {
-    --crop-left: 224px; /* small tablets: narrower sidebar */
+    --crop-left: 224px;
     --crop-bottom: 380px;
   }
 }
 
 @media (max-width: 767px) {
   :root {
-    --crop-top: 150px; /* hide the NextMate Civics Wallah badge */
-    --crop-left: 0px; /* the embedded site shows no sidebar here */
-    --crop-bottom: 0px; /* footer is already hidden by the embedded site on phones */
+    --crop-top: 66px;
+    --crop-left: 0px;
+    --crop-bottom: 0px;
   }
 }
 
 @media (max-width: 639px) {
   :root {
-    --crop-top: 165px; /* hide the NextMate Civics Wallah badge on phones */
+    --crop-top: 98px;
   }
 }
 
-html,
-body {
+html, body {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -55,8 +51,6 @@ body {
   overflow: hidden;
 }
 
-/* Larger than the screen by the cropped amounts and shifted up and left by the same amounts,
-   so the bottom and right edges still line up with the screen and nothing is cut off there. */
 .embed-frame {
   display: block;
   width: calc(100% + var(--crop-left));
@@ -67,180 +61,277 @@ body {
   border: none;
 }
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
+/* UVstudyX PREMIUM KEY GATE */
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+#key-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow: auto;
+  color: #f8fbff;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(76,91,255,.32), transparent 38%),
+    radial-gradient(ellipse at 85% 85%, rgba(0,208,255,.18), transparent 38%),
+    linear-gradient(135deg,#070b19 0%,#11152d 52%,#090d20 100%);
+  font-family: Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+#key-gate[hidden] {
+  display: none;
 }
 
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+.key-card {
+  position: relative;
+  isolation: isolate;
+  width: min(100%,440px);
+  padding: 34px 28px 26px;
+  border: 1px solid rgba(159,178,255,.25);
+  border-radius: 28px;
+  background: linear-gradient(155deg,rgba(28,36,73,.96),rgba(12,18,42,.98));
+  box-shadow:
+    0 28px 90px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  text-align: center;
+  overflow: hidden;
 }
 
-/* 24-hour key gate */
-#key-gate{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#101827,#24204a);font-family:Arial,sans-serif;color:#fff}
-#key-gate[hidden]{display:none}
-.key-card{width:min(100%,420px);padding:30px 24px;border-radius:22px;background:#fff;color:#172033;box-shadow:0 18px 55px #0005;text-align:center}
-.key-lock{font-size:42px;margin-bottom:12px}
-.key-card h1{font-size:25px;margin:0 0 10px}
-.key-card p{font-size:14px;line-height:1.55;color:#647084;margin:0 0 22px}
-.key-action{width:100%;border:0;border-radius:12px;padding:15px 18px;background:#202033;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-.key-action:disabled{opacity:.6;cursor:wait}
-.key-admin{display:block;margin:18px auto 0;color:#6b7280;background:none;border:0;text-decoration:underline;font-size:13px;cursor:pointer}
-#admin-panel{display:none;margin-top:18px;text-align:left}
-#admin-panel input{box-sizing:border-box;width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin:0 0 10px}
-#key-error{min-height:20px;margin-top:12px;color:#c02626;font-size:13px}
+.key-card:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  left: 50%;
+  top: -190px;
+  transform: translateX(-50%);
+  background: #6475ff;
+  filter: blur(85px);
+  opacity: .35;
+}
 
+.key-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin-bottom: 27px;
+}
+
+.key-brand img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 13px rgba(100,130,255,.55));
+}
+
+.key-brand span {
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.key-brand em {
+  font-style: normal;
+  color: #9baaff;
+}
+
+.key-lock {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  font-size: 34px;
+  background: linear-gradient(145deg,rgba(100,117,255,.25),rgba(0,205,255,.12));
+  border: 1px solid rgba(145,166,255,.32);
+  box-shadow: 0 0 34px rgba(89,112,255,.18);
+}
+
+.key-card h1 {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 850;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.key-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #b9c3df;
+  margin: 0 auto 25px;
+  max-width: 330px;
+}
+
+.key-action {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  background: linear-gradient(100deg,#6575ff,#3988ff 55%,#24b8e8);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 850;
+  letter-spacing: .7px;
+  cursor: pointer;
+  box-shadow: 0 9px 26px rgba(69,112,255,.3);
+  transition: transform .18s,filter .18s;
+}
+
+.key-action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.key-action:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.key-admin {
+  display: block;
+  margin: 19px auto 0;
+  padding: 8px 12px;
+  color: #aeb9da;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.key-admin:hover {
+  color: #fff;
+}
+
+#admin-panel {
+  display: none;
+  margin-top: 12px;
+  text-align: left;
+  padding: 15px;
+  border-radius: 15px;
+  background: rgba(4,9,27,.55);
+  border: 1px solid rgba(159,178,255,.18);
+}
+
+#admin-panel input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(159,178,255,.28);
+  border-radius: 11px;
+  background: #0b1230;
+  color: #fff;
+  font-size: 15px;
+  margin: 0 0 10px;
+  outline: none;
+}
+
+#admin-panel input:focus {
+  border-color: #7185ff;
+  box-shadow: 0 0 0 3px rgba(113,133,255,.15);
+}
+
+#admin-panel input::placeholder {
+  color: #8591b5;
+}
+
+#key-error {
+  min-height: 20px;
+  margin-top: 12px;
+  color: #ff9caa;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.key-footnote {
+  margin-top: 20px;
+  color: #7f8bad;
+  font-size: 11px;
+  letter-spacing: .25px;
+}
+
+@media(max-width:480px) {
+  .key-card {
+    padding: 28px 21px 22px;
+    border-radius: 23px;
+  }
+
+  .key-card h1 {
+    font-size: 25px;
+  }
+
+  .key-brand {
+    margin-bottom: 23px;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- UVstudyX KEY GATE -->
+
 <div id="key-gate">
   <section class="key-card" aria-live="polite">
-    <div class="key-lock">🔐</div>
-    <h1>Generate Your Key</h1>
-    <p>Generate a free access key to continue. Your access will remain active for 24 hours.</p>
-    <button class="key-action" id="generate-key">GENERATE KEY</button>
-    <button class="key-admin" id="admin-toggle">Admin access</button>
-    <div id="admin-panel">
-      <input id="admin-key-input" type="password" autocomplete="off" placeholder="Enter admin key">
-      <button class="key-action" id="admin-submit">Unlock as Admin</button>
+
+    <div class="key-brand">
+      <img src="uvstudyx-logo.png" alt="UVstudyX Logo">
+      <span>UVstudyX <em>PW</em></span>
     </div>
+
+    <div class="key-lock">🔐</div>
+
+    <h1>Unlock Your Learning</h1>
+
+    <p>
+      Generate your access key to continue to the student library.
+      Your access session is designed for 24 hours.
+    </p>
+
+    <button class="key-action" id="generate-key">
+      ✦ &nbsp; GENERATE KEY
+    </button>
+
+    <button class="key-admin" id="admin-toggle">
+      Admin access
+    </button>
+
+    <div id="admin-panel">
+      <input
+        id="admin-key-input"
+        type="password"
+        autocomplete="off"
+        placeholder="Enter admin key"
+      >
+
+      <button class="key-action" id="admin-submit">
+        Unlock as Admin
+      </button>
+    </div>
+
     <div id="key-error"></div>
+
+    <div class="key-footnote">
+      SECURE ACCESS • UVstudyX STUDENT LIBRARY
+    </div>
+
   </section>
 </div>
 
-<!--
-  The external site is cross-origin, so its footer cannot be deleted from this page.
-  A bottom crop keeps the footer outside the visible iframe area on desktop/tablet.
--->
+<!-- PROTECTED EXTERNAL WEBSITE -->
+
 <div class="embed-wrap" id="protected-site" style="visibility:hidden">
   <iframe
     class="embed-frame"
     src="https://civicswallah.nextmate.workers.dev/"
-    title="UVstudyX PW"
+    title="Civics Wallah"
     loading="eager"
     allowfullscreen
     allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-read; clipboard-write; web-share"
@@ -248,13 +339,24 @@ body {
   ></iframe>
 </div>
 
+<!-- KEY SYSTEM -->
+
 <script>
 (() => {
   "use strict";
+
+  /*
+    IMPORTANT:
+    Add your existing AroLinks API token and admin key here.
+    Do not publish these values in a public repository.
+  */
+
   const AROLINKS_API_TOKEN = "3c35e7693cecb6239c2aaac681c4dea6be2dd417";
   const MASTER_ADMIN_KEY = "iloveyou2uv";
+
   const SESSION_KEY = "civicswallah_access_until";
   const ADMIN_KEY = "civicswallah_admin_access";
+
   const gate = document.getElementById("key-gate");
   const protectedSite = document.getElementById("protected-site");
   const errorBox = document.getElementById("key-error");
@@ -267,71 +369,117 @@ body {
       localStorage.setItem(ADMIN_KEY, "1");
       localStorage.removeItem(SESSION_KEY);
     } else {
-      localStorage.setItem(SESSION_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+      localStorage.setItem(
+        SESSION_KEY,
+        String(Date.now() + 24 * 60 * 60 * 1000)
+      );
       localStorage.removeItem(ADMIN_KEY);
     }
+
     gate.hidden = true;
     protectedSite.style.visibility = "visible";
   }
 
-  // Returning from the AroLinks destination confirms that the shortlink flow was completed.
+  // Check return from AroLinks
   const params = new URLSearchParams(location.search);
+
   if (params.get("arolinks_return") === "1") {
-    history.replaceState({}, document.title, location.pathname + location.hash);
+    history.replaceState(
+      {},
+      document.title,
+      location.pathname + location.hash
+    );
+
     grantAccess(false);
     return;
   }
 
+  // Check existing session
   const adminActive = localStorage.getItem(ADMIN_KEY) === "1";
   const expiry = Number(localStorage.getItem(SESSION_KEY) || 0);
+
   if (adminActive || expiry > Date.now()) {
     grantAccess(adminActive);
   } else {
     localStorage.removeItem(ADMIN_KEY);
     localStorage.removeItem(SESSION_KEY);
+
     gate.hidden = false;
     protectedSite.style.visibility = "hidden";
   }
 
+  // Admin panel toggle
   adminToggle.addEventListener("click", () => {
-    adminPanel.style.display = adminPanel.style.display === "block" ? "none" : "block";
+    adminPanel.style.display =
+      adminPanel.style.display === "block" ? "none" : "block";
+
     errorBox.textContent = "";
   });
 
+  // Admin access
   document.getElementById("admin-submit").addEventListener("click", () => {
-    const entered = document.getElementById("admin-key-input").value;
+    const entered =
+      document.getElementById("admin-key-input").value;
+
     if (entered === MASTER_ADMIN_KEY) {
       grantAccess(true);
     } else {
-      errorBox.textContent = "Invalid admin key. Please try again.";
+      errorBox.textContent =
+        "Invalid admin key. Please try again.";
     }
   });
 
+  // Generate access key
   generateBtn.addEventListener("click", async () => {
     errorBox.textContent = "";
     generateBtn.disabled = true;
     generateBtn.textContent = "PLEASE WAIT...";
+
     try {
       const returnUrl = new URL(location.href);
+
       returnUrl.searchParams.set("arolinks_return", "1");
-      const apiUrl = "https://arolinks.com/api?api=" +
+
+      const apiUrl =
+        "https://arolinks.com/api?api=" +
         encodeURIComponent(AROLINKS_API_TOKEN) +
-        "&url=" + encodeURIComponent(returnUrl.toString());
-      const response = await fetch(apiUrl, { method: "GET" });
-      if (!response.ok) throw new Error("AroLinks API returned HTTP " + response.status);
-      const data = await response.json();
-      const shortUrl = data && (data.shortenedUrl || data.shortened_url || data.url);
-      if (!data || data.status !== "success" || !shortUrl) {
-        throw new Error("AroLinks did not return a valid short link.");
+        "&url=" +
+        encodeURIComponent(returnUrl.toString());
+
+      const response = await fetch(apiUrl, {
+        method: "GET"
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          "AroLinks API returned HTTP " + response.status
+        );
       }
+
+      const data = await response.json();
+
+      const shortUrl =
+        data &&
+        (data.shortenedUrl || data.shortened_url || data.url);
+
+      if (!data || data.status !== "success" || !shortUrl) {
+        throw new Error(
+          "AroLinks did not return a valid short link."
+        );
+      }
+
       location.href = shortUrl;
+
     } catch (err) {
-      errorBox.textContent = "Could not connect to AroLinks. Please try again. " +
+      errorBox.textContent =
+        "Could not connect to AroLinks. Please try again. " +
         (err && err.message ? err.message : "");
+
       generateBtn.disabled = false;
-      generateBtn.textContent = "GENERATE KEY";
+      generateBtn.textContent = "✦ GENERATE KEY";
     }
   });
+
 })();
 </script>
 
