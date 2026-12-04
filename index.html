@@ -272,6 +272,89 @@ html, body {
     margin-bottom: 23px;
   }
 }
+
+/* UVstudyX TOP HEADER — compact responsive layout */
+.uv-header {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62px !important;
+  min-height: 0 !important;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 clamp(14px, 2.8vw, 28px);
+  background: #fff;
+  color: #10234b;
+  box-shadow: 0 2px 12px rgba(15, 35, 75, .09);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+}
+.uv-header-brand {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #10234b;
+  font-size: clamp(20px, 3vw, 29px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -.7px;
+  white-space: nowrap;
+}
+.uv-header-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.uv-header-brand span {
+  background: linear-gradient(100deg, #10234b 12%, #315fbd 72%, #6b55d9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.uv-header-telegram {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 clamp(14px, 2.4vw, 23px);
+  border-radius: 999px;
+  background: #102653;
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(14px, 1.8vw, 18px);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(16, 38, 83, .16);
+  transition: transform .18s ease, background .18s ease;
+}
+.uv-header-telegram:hover { background: #1a3976; transform: translateY(-1px); }
+.uv-header-telegram:focus-visible { outline: 3px solid #6b8fe8; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .uv-header {
+    height: 54px !important;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .uv-header-brand { gap: 7px; font-size: clamp(16px, 4.5vw, 19px); letter-spacing: -.5px; }
+  .uv-header-logo { width: 34px; height: 34px; flex-basis: 34px; }
+  .uv-header-telegram { min-height: 34px; padding: 0 11px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .uv-header { padding: 0 9px; gap: 6px; }
+  .uv-header-brand { gap: 6px; font-size: 16px; }
+  .uv-header-logo { width: 31px; height: 31px; flex-basis: 31px; }
+  .uv-header-telegram { min-height: 32px; padding: 0 9px; font-size: 10px; }
+}
+
 </style>
 </head>
 
@@ -327,6 +410,11 @@ html, body {
 </div>
 
 <!-- PROTECTED EXTERNAL WEBSITE -->
+
+<header class="uv-header" aria-label="UVstudyX site header">
+  <div class="uv-header-brand"><img class="uv-header-logo" src="uvstudyx-logo.png" alt="UVstudyX logo"><span>𝑼𝑽𝒔𝒕𝒖𝒅𝒚𝑿</span></div>
+  <a class="uv-header-telegram" href="https://t.me/class11freebook" target="_blank" rel="noopener noreferrer">Join Telegram</a>
+</header>
 
 <div class="embed-wrap" id="protected-site" style="visibility:hidden">
   <iframe
